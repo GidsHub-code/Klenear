@@ -359,34 +359,3 @@
   </script>
 </body>
 </html>
-'''
-
-(out / "index.html").write_text(html, encoding="utf-8")
-readme = """MG Kleaners website
-
-Files:
-- index.html: Complete responsive website (HTML, CSS and JavaScript in one file).
-
-How to preview:
-1. Open index.html in a browser.
-2. For publishing, upload index.html to your hosting provider.
-
-Before publishing, confirm:
-- Phone/WhatsApp number
-- Exact business address and service area
-- Actual services offered
-- Opening hours
-- Brand logo and real business photos
-- Whether pickup/delivery is available
-
-The contact form opens WhatsApp; it does not store submissions on a server.
-"""
-(out / "README.txt").write_text(readme, encoding="utf-8")
-
-zip_path = Path("/mnt/data/mg_kleaners_website.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for p in out.iterdir():
-        z.write(p, arcname=f"mg_kleaners_website/{p.name}")
-
-print(f"Created: {out / 'index.html'}")
-print(f"Created: {zip_path}")
